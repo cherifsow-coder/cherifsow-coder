@@ -1,0 +1,65 @@
+let produits = [
+    {
+        images: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80',
+        libelle: 'Mackbook Pro',
+        description: 'Some quick example text to build on the card title',
+        prix: 2000
+    },
+    {
+        images: 'images/mack.jpg',
+        libelle: 'Mackbook Air',
+        description: 'Some quick example text to build on the card title',
+        prix: 1899
+    },
+    {
+        images: 'images/airpod.jpg',
+        libelle: 'Air pod',
+        description: 'Some quick example text to build on the card title',
+        prix: 99
+    }
+]
+
+const zoneProduits = document.querySelector('#zone-produits');
+
+function affichageProduits(produits) {
+    zoneProduits.innerHTML = "";
+    produits.forEach(el => {
+        const carte = `
+            <div class="col-3">
+                <div class="card" style="width: 18rem;">
+                    <img src="${el.images}"
+                        height="150" class="card-img-top w-100" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-header text-info text-center bg-light mb-1">${el.libelle}</h5>
+                        <p class="card-text">${el.description}</p>
+                        <h4>${el.prix} €</h4>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="#panier" class="btn btn-outline-primary w-100 " data-bs-toggle="modal">Ajouter au
+                            panier</a>
+                    </div>
+                </div>
+            </div>
+        `
+        //zoneProduits.innerHTML += carte;
+        zoneProduits.insertAdjacentHTML('beforeend', carte);
+    });
+
+}
+affichageProduits(produits)
+
+const barreSearch = document.querySelector('#barre-search');
+console.log(barreSearch);
+
+barreSearch.addEventListener('input', (event) => {
+    console.log(event.target);
+    
+    const texteSaisi = event.target.value.toLowerCase();
+    const produitsFilter = produits.filter(produit =>{
+        const nom = produit.libelle.toLowerCase();
+        return nom.includes(texteSaisi);
+    })
+    affichageProduits(produitsFilter);
+});
+
+

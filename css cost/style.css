@@ -1,0 +1,124 @@
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+.navbar {
+    background-color: #1a1a1a;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #00d4ff !important;
+}
+
+.nav-link {
+    color: #fff !important;
+    margin-left: 20px;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #00d4ff !important;
+}
+
+.search-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 30px 0;
+    color: white;
+}
+
+.product-card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.btn-search {
+    background-color: #00d4ff;
+    border: none;
+    color: #1a1a1a;
+    font-weight: bold;
+}
+
+.btn-search:hover {
+    background-color: #00b8d4;
+    color: #1a1a1a;
+}
+
+.btn-buy {
+    background-color: #667eea;
+    border: none;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+.btn-buy:hover {
+    background-color: #764ba2;
+    color: white;
+}
+
+footer {
+    background-color: #1a1a1a;
+    color: #fff;
+    padding: 40px 0 0;
+    margin-top: 50px;
+}
+
+footer h5 {
+    color: #00d4ff;
+}
+
+footer a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #00d4ff;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.product-price {
+    color: #667eea;
+}
+
+.footer-divider {
+    border-color: #444;
+}

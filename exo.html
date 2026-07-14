@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechShop - Boutique de Produits Tech</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css cost/style.css">
+</head>
+<body>
+    <!-- HEADER et NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#accueil"> TechShop</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#accueil">Accueil</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Catégories
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+                                <li><a class="dropdown-item" href="#categorie" data-filter="tous">Tous</a></li>
+                                <li><a class="dropdown-item" href="#categorie" data-filter="laptop">Laptops</a></li>
+                                <li><a class="dropdown-item" href="#categorie" data-filter="telephone">Téléphones</a></li>
+                                <li><a class="dropdown-item" href="#categorie" data-filter="accessoire">Accessoires</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                        <li class="nav-item ms-3">
+                            <button class="btn btn-outline-light position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+                                🛒 Panier
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartCount">0</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECTION ACCUEIL -->
+        <section id="accueil" class="py-5 hero-section">
+            <div class="container text-center">
+                <h1 class="display-4 mb-4">Bienvenue chez TechShop</h1>
+                <p class="lead">Découvrez les meilleurs produits technologiques du marché</p>
+                <button type="button" class="btn btn-light btn-lg mt-4" data-bs-toggle="modal" data-bs-target="#infoModal">
+                    En savoir plus sur TechShop
+                </button>
+                <!-- Hero Carousel -->
+                <div id="heroCarousel" class="carousel slide mt-4" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="images/laptop.webp" class="d-block w-100" alt="Laptop Pro">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>Promo Laptop Pro</h5>
+                                <p>Performance et design — Offre limitée</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="images/telephone.webp" class="d-block w-100" alt="SmartPhone Pro">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>SmartPhone Pro</h5>
+                                <p>Caméra haute résolution et 5G</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="images/casque.webp" class="d-block w-100" alt="Casque Wireless Pro">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>Casque Wireless Pro</h5>
+                                <p>Autonomie longue durée et réduction de bruit</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Précédent</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Suivant</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BARRE DE RECHERCHE -->
+        <section class="search-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-8">
+                        <h3 class="text-center mb-4">Recherchez vos produits tech</h3>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" id="searchInput" placeholder="Rechercher un produit (Laptop, Téléphone, Casque...)" aria-label="Rechercher">
+                            <button class="btn btn-search" type="button" id="searchBtn">🔍 Rechercher</button>
+                        </div>
+                        <label for="priceRange" class="form-label">Prix maximum</label>
+                        <input type="range" class="form-range" min="0" max="2000" id="priceRange">
+                    </div>
+                </div>
+                <div class="collapse" id="filterDetails">
+                    <div class="card card-body bg-light mt-3">
+                        Utilisez les boutons de filtre pour voir comment Bootstrap gère les actions sans JavaScript personnalisé.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION CATÉGORIE - PRODUITS -->
+        <section id="categorie" class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">Nos Produits</h2>
+                
+                <!-- Filtres par catégorie -->
+                <div class="row mb-4">
+                    <div class="col-12">
+                        <div class="btn-group d-flex justify-content-center flex-wrap" role="group">
+                            <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="tous">Tous</button>
+                            <button type="button" class="btn btn-outline-primary filter-btn" data-filter="laptop">Laptops</button>
+                            <button type="button" class="btn btn-outline-primary filter-btn" data-filter="telephone">Téléphones</button>
+                            <button type="button" class="btn btn-outline-primary filter-btn" data-filter="accessoire">Accessoires</button>
+                        </div>
+                        <div class="text-center mt-3">
+                            <button class="btn btn-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#filterDetails" aria-expanded="false" aria-controls="filterDetails">
+                                Options avancées
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grille de produits -->
+                <div class="row" id="productGrid">
+                    <!-- Laptop 1 -->
+                    <div class="col-12 col-sm-6 col-lg-3 mb-4 product-item" data-category="laptop">
+                        <div class="card product-card h-100">
+                            <div class="product-image"><img src="images/laptop.webp" alt="Laptop Pro 15"></div>
+                            <div class="card-body">
+                                <h5 class="card-title">Laptop Pro 15"</h5>
+                                <p class="card-text text-muted">Processeur Intel i7, 16GB RAM, SSD 512GB</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 mb-0 product-price">999€</span>
+                                    <button class="btn btn-buy btn-sm">Acheter</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Laptop 2 -->
+                    <div class="col-12 col-sm-6 col-lg-3 mb-4 product-item" data-category="laptop">
+                        <div class="card product-card h-100">
+                            <div class="product-image"><img src="images/laptop.webp" alt="UltraBook Slim"></div>
+                            <div class="card-body">
+                                <h5 class="card-title">UltraBook Slim</h5>
+                                <p class="card-text text-muted">Léger et puissant, parfait pour les nomades</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 mb-0 product-price">1299€</span>
+                                    <button class="btn btn-buy btn-sm">Acheter</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Téléphone 1 -->
+                    <div class="col-12 col-sm-6 col-lg-3 mb-4 product-item" data-category="telephone">
+                        <div class="card product-card h-100">
+                            <div class="product-image"><img src="images/telephone.webp" alt="SmartPhone Pro"></div>
+                            <div class="card-body">
+                                <h5 class="card-title">SmartPhone Pro</h5>
+                                <p class="card-text text-muted">Écran AMOLED, Caméra 48MP, 5G</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 mb-0 product-price">799€</span>
+                                    <button class="btn btn-buy btn-sm">Acheter</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Téléphone 2 -->
+                    <div class="col-12 col-sm-6 col-lg-3 mb-4 product-item" data-category="telephone">
+                        <div class="card product-card h-100">
+                            <div class="product-image"><img src="images/telephone.webp" alt="MobileMax"></div>
+                            <div class="card-body">
+                                <h5 class="card-title">MobileMax</h5>
+                                <p class="card-text text-muted">Grand écran 6.7", Batterie 5000mAh</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 mb-0 product-price">699€</span>
+                                    <button class="btn btn-buy btn-sm">Acheter</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Casque 1 -->
+                    <div class="col-12 col-sm-6 col-lg-3 mb-4 product-item" data-category="accessoire">
+                        <div class="card product-card h-100">
+                            <div class="product-image"><img src="images/casque.webp" alt="Casque Wireless Pro"></div>
+                            <div class="card-body">
+                                <h5 class="card-title">Casque Wireless Pro</h5>
+                                <p class="card-text text-muted">Bluetooth 5.3, Bruit actif, 30h batterie</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 mb-0 product-price">299€</span>
+                                    <button class="btn btn-buy btn-sm">Acheter</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Montre Connectée -->
+                    <div class="col-12 col-sm-6 col-lg-3 mb-4 product-item" data-category="accessoire">
+                        <div class="card product-card h-100">
+                            <div class="product-image"><img src="images/montre.webp" alt="SmartWatch Elite"></div>
+                            <div class="card-body">
+                                <h5 class="card-title">SmartWatch Elite</h5>
+                                <p class="card-text text-muted">Écran AMOLED, Moniteur cardiaque</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 mb-0 product-price">399€</span>
+                                    <button class="btn btn-buy btn-sm">Acheter</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tablette -->
+                    <div class="col-12 col-sm-6 col-lg-3 mb-4 product-item" data-category="accessoire">
+                        <div class="card product-card h-100">
+                            <div class="product-image"><img src="images/tablette.webp" alt="Tablette Ultra"></div>
+                            <div class="card-body">
+                                <h5 class="card-title">Tablette Ultra</h5>
+                                <p class="card-text text-muted">Écran 12.9", Crayon inclus, 8GB RAM</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 mb-0 product-price">599€</span>
+                                    <button class="btn btn-buy btn-sm">Acheter</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Caméra -->
+                    <div class="col-12 col-sm-6 col-lg-3 mb-4 product-item" data-category="accessoire">
+                        <div class="card product-card h-100">
+                            <div class="product-image"><img src="images/camera.webp" alt="Caméra Mirrorless"></div>
+                            <div class="card-body">
+                                <h5 class="card-title">Caméra Mirrorless</h5>
+                                <p class="card-text text-muted">Capteur Plein Format, 4K 60fps</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 mb-0 product-price">1899€</span>
+                                    <button class="btn btn-buy btn-sm">Acheter</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER et CONTACT -->
+    <footer id="contact">
+        <div class="container">
+            <div class="row py-5">
+                <div class="col-md-4 mb-4">
+                    <h5>📍 Adresse</h5>
+                    <p>123 Rue de la Technologie<br>75000 Paris, France</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>📞 Contact</h5>
+                    <p>Téléphone: +33 (0) 1 23 45 67 89<br>Email: info@techshop.fr</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h5>🔗 Suivez-nous</h5>
+                    <p>
+                        <a href="#">Facebook</a> | 
+                        <a href="#">Twitter</a> | 
+                        <a href="#">Instagram</a>
+                    </p>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="row py-3">
+                <div class="col-12 text-center">
+                    <p>&copy; 2024 TechShop. Tous droits réservés. | <a href="#">Politique de confidentialité</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="infoModalLabel">TechShop</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Bienvenue sur TechShop, votre destination de confiance pour les dernières innovations technologiques !</p>
+                    <ul>
+                        <li><strong>telephone</strong> : qualité exceptionnelle</li>
+                        <li><strong>casque</strong> : son de haute qualité</li>
+                        <li><strong>ordinateur</strong> : puissance et performance</li>
+                        <li><strong>camera</strong> : qualité d'image exceptionnelle</li>
+                        <li><strong>tablette</strong> : design élégant et fonctionnalités avancées</li>
+                        <li><strong>montre connectée</strong> : suivi de la santé et notifications intelligentes</li>
+                    </ul>
+                    <p>Nous vous proposons une gamme complète de produits technologiques de qualité supérieure, conçus pour répondre à tous vos besoins.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="cartModalLabel">Votre panier</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="cartBody">
+                    <p>Votre panier est vide pour le moment.</p>
+                </div>
+                <div class="modal-footer">
+                    <div class="me-auto">
+                        <strong>Total :</strong> <span id="cartTotal">0€</span>
+                    </div>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                    <button type="button" class="btn btn-primary" id="checkoutBtn">Passer à la caisse</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+                <!-- Cart Offcanvas -->
+                <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title" id="cartOffcanvasLabel">Votre panier</h5>
+                        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body d-flex flex-column">
+                        <div id="cartBodyOffcanvas">
+                            <p>Votre panier est vide pour le moment.</p>
+                        </div>
+                        <div class="mt-auto pt-3 border-top">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <strong>Total :</strong>
+                                <span id="cartTotalOffcanvas">0€</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="offcanvas">Fermer</button>
+                                <button type="button" class="btn btn-primary" id="checkoutBtnOffcanvas">Passer à la caisse</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
